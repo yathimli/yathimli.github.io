@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>James Li (Li Yat Him) | Personal Website</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            ink: '#111827',
+            muted: '#4B5563',
+            paper: '#FAF9F6',
+            surface: '#FFFFFF',
+            navy: '#0F2942',
+            accent: '#B45309',
+            line: '#E5E7EB',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #111827;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0F2942;
+      color: #FFFFFF;
+      border-color: #0F2942;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background-color: #0F2942;
+      color: #FFFFFF;
+      border-color: #0F2942;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-navy">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3.5 sm:px-8">
+      <a href="#top" class="flex items-center gap-2.5 text-navy font-semibold tracking-tight">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-navy text-xs font-bold tracking-wider text-white">JL</span>
+        <span class="text-sm sm:text-base">James Li</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav aria-label="Primary" class="hidden items-center gap-7 text-sm font-medium text-muted md:flex">
+        <a href="#about" class="transition-colors hover:text-navy">About</a>
+        <a href="#project" class="transition-colors hover:text-navy">ACCT 3112 Project</a>
+        <a href="#experience" class="transition-colors hover:text-navy">Experience</a>
+        <a href="#credentials" class="transition-colors hover:text-navy">Education &amp; Awards</a>
+        <a href="#contact" class="rounded-full bg-navy px-4 py-1.5 text-white transition-colors hover:bg-slate-800">Contact</a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+        class="inline-flex items-center justify-center rounded-lg border border-line bg-white p-2 text-navy transition-colors hover:bg-slate-50 md:hidden"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <div id="mobile-menu" class="hidden border-t border-line bg-white px-5 py-3 md:hidden">
+      <nav class="flex flex-col gap-2 text-sm font-medium text-muted">
+        <a href="#about" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-navy">About</a>
+        <a href="#project" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-navy">ACCT 3112 Project</a>
+        <a href="#experience" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-navy">Experience</a>
+        <a href="#credentials" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-navy">Education &amp; Awards</a>
+        <a href="#contact" class="mobile-nav-link rounded-lg bg-navy px-3 py-2 text-center text-white">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-5xl px-5 sm:px-8">
+
+    <!-- Hero / About Section -->
+    <section id="about" class="py-12 sm:py-16 lg:py-20">
+      <div class="grid items-center gap-10 md:grid-cols-12">
+        <div class="md:col-span-8">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50/80 px-3 py-1 text-xs font-medium text-accent">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            The University of Hong Kong · BBA(Law) &amp; LLB
+          </div>
+
+          <h1 class="font-editorial text-4xl font-semibold tracking-tight text-navy sm:text-5xl">
+            James Li <span class="block text-2xl font-normal text-muted sm:inline sm:text-3xl">(Li Yat Him)</span>
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            Double-degree undergraduate in Business Administration (Law) and Laws at The University of Hong Kong, specialising in accounting and empirical data analytics. I combine legal reasoning, financial accounting, and R-based quantitative research to analyse corporate governance and business decisions.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#project" class="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-slate-800">
+              View ACCT 3112 Final Project
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-2.5 text-sm font-medium text-navy transition-colors hover:border-slate-300 hover:bg-slate-50">
+              Get in Touch
+            </a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-muted">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Hong Kong
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+              Accounting Core · Corporate Law
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+              </svg>
+              Cantonese · English · Putonghua
+            </span>
+          </div>
+        </div>
+
+        <!-- Portrait Card (ready for a real headshot) -->
+        <div class="md:col-span-4">
+          <div class="mx-auto max-w-xs rounded-2xl border border-line bg-white p-4 shadow-sm">
+            <div class="relative aspect-square w-full overflow-hidden rounded-xl bg-gradient-to-br from-navy via-slate-800 to-slate-900 flex flex-col items-center justify-center text-white">
+              <!-- To display your own photo on GitHub Pages, place photo.jpg in the same folder as index.html and replace this placeholder block with: <img src="photo.jpg" alt="James Li (Li Yat Him)" class="h-full w-full object-cover" /> -->
+              <img id="profile-photo-preview" alt="James Li profile photo" class="hidden h-full w-full object-cover" />
+              <div id="profile-monogram" class="flex flex-col items-center justify-center px-6 text-center">
+                <div class="flex h-20 w-20 items-center justify-center rounded-full border border-white/25 bg-white/10 font-editorial text-3xl font-semibold tracking-wide text-white">
+                  JL
+                </div>
+                <p class="mt-3 text-sm font-medium text-white/90">Li Yat Him, James</p>
+                <p class="mt-0.5 text-xs text-slate-300">HKU Business &amp; Law</p>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <span class="text-xs text-muted">Optional profile photo</span>
+              <label for="photo-upload" class="cursor-pointer rounded-lg border border-line px-2.5 py-1 text-xs font-medium text-navy transition-colors hover:bg-slate-50">
+                Preview Photo
+              </label>
+              <input id="photo-upload" type="file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Coursework: ACCT 3112 Final Project -->
+    <section id="project" class="border-t border-line py-12 sm:py-16">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent">Featured Coursework · ACCT 3112</p>
+          <h2 class="font-editorial mt-1 text-3xl font-semibold text-navy sm:text-4xl">
+            Accounting Capstone &amp; Data Analytics
+          </h2>
+        </div>
+        <span class="inline-flex w-fit items-center rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-muted">
+          HKU Business School · 2026
+        </span>
+      </div>
+
+      <!-- Main Project Card -->
+      <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+        <div class="border-b border-line bg-navy px-6 py-6 text-white sm:px-8">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <span class="inline-block rounded-md bg-white/15 px-2.5 py-1 text-xs font-medium tracking-wide text-amber-200">
+                Final Research Project &amp; Poster
+              </span>
+              <h3 class="font-editorial mt-2.5 text-2xl font-semibold sm:text-3xl">
+                Independent "Busy Directors" on US S&amp;P 1500 Boards (2007–2024)
+              </h3>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-200">
+                An empirical R Markdown study examining why firms appoint directors holding multiple board seats, how board busyness relates to operating performance and earnings quality, and whether equity markets price unexpected board busyness.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <button
+                id="repo-link-btn"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-navy shadow-sm transition-colors hover:bg-amber-50"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span id="repo-btn-label">Final Project Repository</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tech & Data Stack -->
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-100">R &amp; R Markdown</span>
+            <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-100">WRDS Pipeline</span>
+            <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-100">ISS Directors</span>
+            <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-100">Compustat</span>
+            <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-100">CRSP</span>
+            <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-100">Panel Econometrics</span>
+          </div>
+        </div>
+
+        <!-- Interactive Hypothesis Explorer -->
+        <div class="p-6 sm:p-8">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h4 class="text-sm font-semibold uppercase tracking-wider text-navy">Research Framework</h4>
+            <div role="tablist" aria-label="Project hypotheses" class="flex flex-wrap gap-2">
+              <button type="button" role="tab" aria-selected="true" data-hyp="h1" class="tab-btn rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-navy/40">
+                H1 · Drivers
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-hyp="h2" class="tab-btn rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-navy/40">
+                H2 · Firm Outcomes
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-hyp="h3" class="tab-btn rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-navy/40">
+                H3 · Busy Executives
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-hyp="h4" class="tab-btn rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-navy/40">
+                H4 · Market Pricing
+              </button>
+            </div>
+          </div>
+
+          <div id="hypothesis-panel" class="mt-5 rounded-xl border border-line bg-paper/70 p-5 fade-in">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Coursework Skills Grid -->
+          <div class="mt-7 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-xl border border-line bg-white p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-accent">Data Engineering</p>
+              <p class="mt-1.5 text-sm font-semibold text-navy">Multi-Database Merging</p>
+              <p class="mt-1 text-xs leading-relaxed text-muted">
+                Linked ISS Directors, Compustat, and CRSP records across 2007–2024 with automated duplicate checks and temporal alignment.
+              </p>
+            </div>
+            <div class="rounded-xl border border-line bg-white p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-accent">Empirical Methods</p>
+              <p class="mt-1.5 text-sm font-semibold text-navy">Regressions &amp; Validation</p>
+              <p class="mt-1 text-xs leading-relaxed text-muted">
+                Estimated industry-year Modified Jones accruals, out-of-sample expanding-window predictions, and bootstrap robustness checks.
+              </p>
+            </div>
+            <div class="rounded-xl border border-line bg-white p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-accent">Reproducible Reporting</p>
+              <p class="mt-1.5 text-sm font-semibold text-navy">R Markdown &amp; Visualisation</p>
+              <p class="mt-1 text-xs leading-relaxed text-muted">
+                Built dynamically generated tables, publication-ready charts, and a companion research poster from a single reproducible workflow.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Leadership Section -->
+    <section id="experience" class="border-t border-line py-12 sm:py-16">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent">Background</p>
+          <h2 class="font-editorial mt-1 text-3xl font-semibold text-navy sm:text-4xl">
+            Experience &amp; Leadership
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter experience">
+          <button type="button" aria-pressed="true" data-filter="all" class="filter-btn rounded-lg border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-navy/40">
+            All
+          </button>
+          <button type="button" aria-pressed="false" data-filter="professional" class="filter-btn rounded-lg border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-navy/40">
+            Work &amp; Coaching
+          </button>
+          <button type="button" aria-pressed="false" data-filter="leadership" class="filter-btn rounded-lg border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-navy/40">
+            University Leadership
+          </button>
+        </div>
+      </div>
+
+      <div id="experience-list" class="mt-8 grid gap-4 md:grid-cols-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Education, Awards & Skills -->
+    <section id="credentials" class="border-t border-line py-12 sm:py-16">
+      <p class="text-xs font-semibold uppercase tracking-widest text-accent">Credentials</p>
+      <h2 class="font-editorial mt-1 text-3xl font-semibold text-navy sm:text-4xl">
+        Education, Awards &amp; Skills
+      </h2>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-12">
+        <!-- Education -->
+        <div class="rounded-2xl border border-line bg-white p-6 shadow-sm lg:col-span-6">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-navy">Education</h3>
+          <div class="mt-5 space-y-5">
+            <div class="border-l-2 border-navy pl-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <p class="font-semibold text-navy">The University of Hong Kong</p>
+                <span class="text-xs font-medium text-muted">Sep 2022 – Present</span>
+              </div>
+              <p class="mt-1 text-sm text-ink">Bachelor of Business Administration (Law) &amp; Bachelor of Laws (Double Degree)</p>
+              <p class="mt-1 text-xs text-muted">Major professional core in Accounting</p>
+            </div>
+
+            <div class="border-l-2 border-line pl-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <p class="font-semibold text-navy">Christian Alliance S.C. Chan Memorial College</p>
+                <span class="text-xs font-medium text-muted">Sep 2016 – May 2022</span>
+              </div>
+              <p class="mt-1 text-xs text-muted">Secondary Education · Chinese Debating Team</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards -->
+        <div class="rounded-2xl border border-line bg-white p-6 shadow-sm lg:col-span-6">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-navy">Honours &amp; Awards</h3>
+          <ul class="mt-5 space-y-4">
+            <li class="flex items-start justify-between gap-3 border-b border-line/70 pb-3.5 last:border-0 last:pb-0">
+              <div>
+                <p class="text-sm font-semibold text-navy">Inter-collegiate Debate Competition</p>
+                <p class="text-xs text-muted">First Runner-up · Representing HKU</p>
+              </div>
+              <span class="shrink-0 rounded-md bg-paper px-2 py-0.5 text-xs font-medium text-muted">2023</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 border-b border-line/70 pb-3.5 last:border-0 last:pb-0">
+              <div>
+                <p class="text-sm font-semibold text-navy">36th Sing Tao Inter-School Debating Competition</p>
+                <p class="text-xs text-muted">Champion (Chinese Section)</p>
+              </div>
+              <span class="shrink-0 rounded-md bg-paper px-2 py-0.5 text-xs font-medium text-muted">2021</span>
+            </li>
+            <li class="flex items-start justify-between gap-3 border-b border-line/70 pb-3.5 last:border-0 last:pb-0">
+              <div>
+                <p class="text-sm font-semibold text-navy">HKICPA Accounting &amp; Business Management Case Competition</p>
+                <p class="text-xs text-muted">Certificate of Proficiency</p>
+              </div>
+              <span class="shrink-0 rounded-md bg-paper px-2 py-0.5 text-xs font-medium text-muted">2021</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Skills & Languages -->
+        <div class="rounded-2xl border border-line bg-white p-6 shadow-sm lg:col-span-12">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-navy">Skills &amp; Languages</h3>
+          <div class="mt-4 grid gap-6 sm:grid-cols-3">
+            <div>
+              <p class="text-xs font-semibold text-accent">Analytics &amp; Technical</p>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">R</span>
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">R Markdown</span>
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">WRDS / Compustat / CRSP</span>
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">Data Cleaning &amp; Visualisation</span>
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">Statistical Modelling</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-accent">Law &amp; Business</p>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">Legal Research &amp; Analysis</span>
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">Financial Accounting</span>
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">Corporate Governance</span>
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">Public Speaking &amp; Debate</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-accent">Languages</p>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">Cantonese (Fluent)</span>
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">English (Fluent)</span>
+                <span class="rounded-lg bg-paper px-2.5 py-1 text-xs font-medium text-navy border border-line">Putonghua (Fluent)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="border-t border-line py-12 sm:py-16">
+      <div class="rounded-2xl border border-line bg-white p-7 shadow-sm sm:p-10">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent">Connect</p>
+            <h2 class="font-editorial mt-1 text-3xl font-semibold text-navy">Get in Touch</h2>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+              Open to opportunities in accounting, corporate law, and financial data analytics, as well as discussions on empirical governance research.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="mailto:him5579@connect.hku.hk" class="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Email Me
+            </a>
+            <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-line bg-paper px-4 py-2.5 text-sm font-medium text-navy transition-colors hover:border-slate-300 hover:bg-slate-100">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              him5579@connect.hku.hk
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-line bg-white/70 py-8">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-5 text-xs text-muted sm:flex-row sm:px-8">
+      <p>&copy; <span id="year"></span> James Li (Li Yat Him). Built for GitHub Pages.</p>
+      <a href="#top" class="font-medium text-navy hover:underline">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Repository Info Modal (shown until final project repo URL is configured) -->
+  <div id="repo-modal" role="dialog" aria-modal="true" aria-labelledby="repo-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl border border-line bg-white p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-4">
+        <h3 id="repo-modal-title" class="font-editorial text-xl font-semibold text-navy">Link Your Final Project Repository</h3>
+        <button id="close-repo-modal" type="button" aria-label="Close modal" class="rounded-lg p-1 text-muted hover:bg-slate-100 hover:text-navy">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        Once you push your ACCT 3112 final project to its own GitHub repository, set <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-navy">projectRepoUrl</code> in the <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-navy">SITE_CONFIG</code> block at the bottom of <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-navy">index.html</code> so this button opens your repository directly.
+      </p>
+      <div class="mt-4 rounded-xl bg-paper p-3 text-xs font-mono text-navy border border-line overflow-x-auto">
+        projectRepoUrl: "https://github.com/&lt;username&gt;/&lt;repo-name&gt;"
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button id="ok-repo-modal" type="button" class="rounded-xl bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // SITE_CONFIG: Update these values before publishing to GitHub Pages
+    // =========================================================================
+    const SITE_CONFIG = {
+      email: 'him5579@connect.hku.hk',
+      // Paste your ACCT 3112 final project GitHub repository URL below:
+      projectRepoUrl: '',
+    };
+
+    const HYPOTHESES = {
+      h1: {
+        code: 'Hypothesis 1',
+        title: 'Firm Size and Past Performance as Drivers of Board Busyness',
+        summary: 'Investigates which S&P 1500 firms are more likely to appoint busy independent directors, testing whether larger companies and firms with stronger prior Return on Assets (ROA) attract directors who sit on multiple boards.',
+        metrics: ['Lagged Firm Size', 'Prior ROA', 'ISS Independent Director Classification'],
+      },
+      h2: {
+        code: 'Hypothesis 2',
+        title: 'Monitoring vs. Expertise Effects on Firm Performance & Earnings Quality',
+        summary: 'Evaluates the core governance trade-off: whether busy independent directors weaken board oversight or bring valuable network expertise, measured across operating performance (ROA), market valuation (Tobin\'s Q), and Modified Jones discretionary accruals.',
+        metrics: ['ROA', 'Tobin\'s Q', 'Discretionary Accruals (911 Industry-Year Regressions)'],
+      },
+      h3: {
+        code: 'Hypothesis 3',
+        title: 'Busy Executive Directors',
+        summary: 'Separates outside independent directors from sitting executives who serve on external boards, examining how executive busyness behaves over time and how its governance implications differ across the 2007–2024 sample.',
+        metrics: ['Executive Director Subsample', 'Time-Trend Analysis', 'Role Separation'],
+      },
+      h4: {
+        code: 'Hypothesis 4',
+        title: 'Market Pricing of Unexpected Board Busyness',
+        summary: 'Uses an out-of-sample expanding-window model (trained strictly on prior years) to separate expected board busyness from unexpected busyness, testing whether equity markets price unexpected shifts in director workload.',
+        metrics: ['Expanding-Window Prediction', 'Within-Year Quintiles', 'CRSP Monthly Returns'],
+      },
+    };
+
+    const EXPERIENCES = [
+      {
+        role: 'Intern',
+        org: 'Gitroll',
+        period: 'Jan 2024',
+        category: 'professional',
+        categoryLabel: 'Internship',
+        bullets: [
+          'Researched global market trends and competitive landscape for a new product pitch deck.',
+          'Supported legal research and daily administrative operations.',
+        ],
+      },
+      {
+        role: 'Chairperson',
+        org: 'Film Society, The University of Hong Kong',
+        period: 'Feb 2023 – Mar 2024',
+        category: 'leadership',
+        categoryLabel: 'University Leadership',
+        bullets: [
+          'Organised orientation programmes, screenings, and large-scale campus film events.',
+          'Represented the Society on the HKU Cultural Council and interviewed industry professionals including director Ho Cheuk-Tin.',
+        ],
+      },
+      {
+        role: 'Part-time Debate Coach',
+        org: 'Chinese Debate Team, Christian Alliance S.C. Chan Memorial College',
+        period: 'Sep 2023 – Present',
+        category: 'professional',
+        categoryLabel: 'Coaching',
+        bullets: [
+          'Advised secondary school debaters on case construction, rebuttal strategy, and delivery.',
+          'Served as an adjudicator for inter-school debate competitions.',
+        ],
+      },
+      {
+        role: 'Committee Member',
+        org: 'HKU BBA(Law) & LLB Committee',
+        period: 'Nov 2022 – Nov 2023',
+        category: 'leadership',
+        categoryLabel: 'University Leadership',
+        bullets: [
+          'Coordinated orientation events for incoming double-degree undergraduates.',
+          'Designed a career workshop guiding junior students on selecting business majors.',
+        ],
+      },
+      {
+        role: 'Team Member',
+        org: 'Cantonese Debate Team, The University of Hong Kong',
+        period: 'Oct 2022 – Nov 2023',
+        category: 'leadership',
+        categoryLabel: 'University Leadership',
+        bullets: [
+          'Represented HKU in the Inter-collegiate Debate Competition, finishing as First Runner-up in 2023.',
+          'Conducted structured policy and legal research covering AI, labour law, and public policy.',
+        ],
+      },
+      {
+        role: 'Part-time Mathematics Tutor',
+        org: 'Christian Alliance College',
+        period: 'Jan 2023 – Jun 2023',
+        category: 'professional',
+        categoryLabel: 'Teaching',
+        bullets: [
+          'Delivered after-class mathematics tuition for junior form students.',
+          'Supported students with Special Educational Needs with tailored exercises.',
+        ],
+      },
+    ];
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      window.clearTimeout(window.__toastTimer);
+      window.__toastTimer = window.setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function renderHypothesis(key) {
+      const item = HYPOTHESES[key];
+      const panel = document.getElementById('hypothesis-panel');
+      if (!item || !panel) return;
+      const badges = item.metrics
+        .map((m) => `<span class="rounded-md border border-line bg-white px-2.5 py-1 text-xs font-medium text-navy">${m}</span>`)
+        .join('');
+      panel.innerHTML = `
+        <div class="fade-in">
+          <p class="text-xs font-semibold uppercase tracking-wider text-accent">${item.code}</p>
+          <h5 class="mt-1 text-lg font-semibold text-navy">${item.title}</h5>
+          <p class="mt-2 text-sm leading-relaxed text-muted">${item.summary}</p>
+          <div class="mt-4 flex flex-wrap gap-2">${badges}</div>
+        </div>
+      `;
+    }
+
+    function renderExperiences(filter) {
+      const container = document.getElementById('experience-list');
+      if (!container) return;
+      const items = filter === 'all' ? EXPERIENCES : EXPERIENCES.filter((e) => e.category === filter);
+      container.innerHTML = items
+        .map(
+          (item) => `
+          <article class="fade-in flex flex-col justify-between rounded-2xl border border-line bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-md bg-paper px-2.5 py-0.5 text-xs font-medium text-accent border border-amber-200/70">${item.categoryLabel}</span>
+                <span class="text-xs font-medium text-muted">${item.period}</span>
+              </div>
+              <h3 class="mt-3 text-base font-semibold text-navy">${item.role}</h3>
+              <p class="text-sm font-medium text-muted">${item.org}</p>
+              <ul class="mt-3 space-y-1.5 text-sm leading-relaxed text-muted list-disc pl-4">
+                ${item.bullets.map((b) => `<li>${b}</li>`).join('')}
+              </ul>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast('Email copied to clipboard'),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email copied to clipboard');
+      } catch (e) {
+        showToast('Email: ' + text);
+      }
+      document.body.removeChild(area);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderHypothesis('h1');
+      renderExperiences('all');
+
+      // Mobile nav toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Hypothesis tabs
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach((b) => b.setAttribute('aria-selected', 'false'));
+          btn.setAttribute('aria-selected', 'true');
+          renderHypothesis(btn.dataset.hyp);
+        });
+      });
+
+      // Experience filters
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          renderExperiences(btn.dataset.filter);
+        });
+      });
+
+      // Optional local photo preview
+      const photoInput = document.getElementById('photo-upload');
+      const photoPreview = document.getElementById('profile-photo-preview');
+      const monogram = document.getElementById('profile-monogram');
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          photoPreview.src = ev.target.result;
+          photoPreview.classList.remove('hidden');
+          monogram.classList.add('hidden');
+          showToast('Photo preview loaded');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Final project repository button
+      const repoBtn = document.getElementById('repo-link-btn');
+      const repoModal = document.getElementById('repo-modal');
+      const closeModal = () => {
+        repoModal.classList.add('hidden');
+        repoModal.classList.remove('flex');
+      };
+      repoBtn.addEventListener('click', () => {
+        if (SITE_CONFIG.projectRepoUrl && SITE_CONFIG.projectRepoUrl.startsWith('https://')) {
+          window.open(SITE_CONFIG.projectRepoUrl, '_blank', 'noopener,noreferrer');
+        } else {
+          repoModal.classList.remove('hidden');
+          repoModal.classList.add('flex');
+        }
+      });
+      document.getElementById('close-repo-modal').addEventListener('click', closeModal);
+      document.getElementById('ok-repo-modal').addEventListener('click', closeModal);
+      repoModal.addEventListener('click', (e) => {
+        if (e.target === repoModal) closeModal();
+      });
+
+      // Copy email
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyText(SITE_CONFIG.email);
+      });
+    });
+  </script>
+</body>
+</html>
