@@ -221,4 +221,39 @@
         modal.classList.add('flex');
       };
       const closeModal = () => {
-        modal.classList.
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('live-report-btn').addEventListener('click', () => {
+        const repo = SITE_CONFIG.projectRepoName.trim();
+        if (repo) {
+          window.open(`https://${SITE_CONFIG.githubUsername}.github.io/${repo}/`, '_blank', 'noopener,noreferrer');
+        } else {
+          openModal();
+        }
+      });
+
+      document.getElementById('repo-code-btn').addEventListener('click', () => {
+        const repo = SITE_CONFIG.projectRepoName.trim();
+        if (repo) {
+          window.open(`https://github.com/${SITE_CONFIG.githubUsername}/${repo}`, '_blank', 'noopener,noreferrer');
+        } else {
+          openModal();
+        }
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('ok-modal-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // Copy email
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyText(SITE_CONFIG.email);
+      });
+    });
+  </script>
+</body>
+</html>
